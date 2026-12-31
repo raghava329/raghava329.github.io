@@ -22,11 +22,11 @@ for i, p in enumerate(d['projects']):
     b = f'<div class="phead"><div class="wrap"><a class="back" href="../index.html#projects">← All projects</a><h1>{tx(p["title"])}</h1><p class="role">{tx(p["role"])}</p><p class="meta">{tx(p["dates"])} · {e(", ".join(p["tools"]))}</p></div></div><main class="wrap">'
     b += '<section class="blk"><h2>Overview</h2><div class="pbody">' + ''.join(f'<p>{tx(x)}</p>' for x in p['intro']) + '</div></section>'
     b += '<section class="blk"><h2>' + ('Work and results' if p['id'] not in ('supra', 'crack') else 'What I did') + '</h2><div class="pbody"><ul>' + ''.join(f'<li>{tx(x)}</li>' for x in p['did']) + '</ul></div>'
+    if p.get('results'): b += '</section><section class="blk"><h2>Results</h2><div class="pbody"><ul>' + ''.join(f'<li>{tx(x)}</li>' for x in p['results']) + '</ul></div>'
     if p.get('table'):
         t = p['table']; b += '<div class="scroll" style="margin-top:18px"><table><tr>' + ''.join(f'<th>{e(h)}</th>' for h in t['header']) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in r) + '</tr>' for r in t['rows']) + '</table></div>'
     b += '</section>'
     if p.get('media'): b += '<section class="blk"><h2>Figures</h2><div class="grid">' + ''.join(f'<figure class="f"><div class="frame"><img src="../assets/{m["file"]}" alt="{e(m["alt"])}" loading="lazy"></div><figcaption>{tx(m["caption"])}</figcaption></figure>' for m in p['media']) + '</div></section>'
-    if p['id'] == 'supra': b += '<section class="blk"><p class="meta">Chassis photographs will be added here.</p></section>'
     if p.get('docs'): b += '<section class="blk"><h2>Documents</h2><p class="docs">' + ''.join(f'<a href="../assets/{u}">{tx(l)} (PDF)</a>' for l, u in p['docs']) + '</p></section>'
     b += '</main>'
     open(os.path.join(R, 'projects', p['id'] + '.html'), 'w', encoding='utf8').write(page(p['title'] + ' | ' + n['name'], b, '../'))

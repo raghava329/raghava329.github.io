@@ -39,21 +39,95 @@
    "tools": [
     "SOLIDWORKS",
     "SpaceClaim",
-    "ANSYS Mechanical"
+    "ANSYS Mechanical",
+    "Python"
    ],
-   "summary": "Led the five-member chassis team of an SAE SUPRA Formula Student car and designed its 52 kg AISI 1020 space frame, including the suspension mounting points and a finite element beam model.",
+   "summary": "Led the five-member chassis team of an SAE SUPRA Formula Student car and designed its 52 kg AISI 1020 space frame, including the suspension mounting points and a finite element beam model. Our beam model gives a torsional stiffness of 1,615 N·m/deg.",
    "intro": [
     "Team Racers IITJ builds a single-seat Formula Student car for the SAE SUPRA competition. I led the five-member chassis sub-system inside the 25-member vehicle development team, and was responsible for the frame design, the choice of material and the finite element model of the frame."
    ],
    "did": [
     "Ran design reviews, allocated tasks, kept the documentation and prepared the bill of materials and subsystem reports.",
-    "Designed a 52 kg AISI 1020 space frame in SOLIDWORKS to SAE SUPRA rules: 76 members of 25.4 × 2.5 mm tube, 2.5 m long on a 1.6 m wheelbase, including the roll hoop geometry.",
+    "Designed a 52 kg AISI 1020 space frame in SOLIDWORKS for SAE SUPRA: 76 members of 25.4 × 2.5 mm tube, 2.5 m long on a 1.6 m wheelbase, including the roll hoop geometry.",
     "Placed the double-wishbone suspension mounting points (16 hardpoints, 4 per wheel).",
     "Compared AISI 1010, 1020, 1030 and 4130 on strength, weight, manufacturability and cost.",
     "Built an ANSYS Mechanical beam model of the frame in SpaceClaim, with 3,902 elements and 7,754 nodes on a 10 mm mesh."
    ],
-   "media": [],
-   "docs": []
+   "media": [
+    {
+     "file": "images/supra/frame.png",
+     "caption": "Frame geometry, rendered from the beam model",
+     "alt": "Frame geometry, rendered from the beam model"
+    },
+    {
+     "file": "images/supra/torsion.png",
+     "caption": "Displacement under torsion (mm)",
+     "alt": "Displacement under torsion (mm)"
+    },
+    {
+     "file": "images/supra/bump.png",
+     "caption": "Normal stress in the bump case (MPa)",
+     "alt": "Normal stress in the bump case (MPa)"
+    },
+    {
+     "file": "images/supra/mode1.png",
+     "caption": "First mounted mode shape",
+     "alt": "First mounted mode shape"
+    },
+    {
+     "file": "images/supra/buckling.png",
+     "caption": "First buckling shape, bump case",
+     "alt": "First buckling shape, bump case"
+    },
+    {
+     "file": "images/supra/front.png",
+     "caption": "Normal stress under the 1 kN front load (MPa)",
+     "alt": "Normal stress under the 1 kN front load (MPa)"
+    }
+   ],
+   "docs": [],
+   "results": [
+    "We ran a beam finite element model in Python (uniform AISI 1020, 54.7 kg frame, 16 fixed pickup points for the mounted cases).",
+    "Torsional stiffness is 1,615 N·m/deg, with the rear fixed and the front loaded in opposite directions.",
+    "Refining the mesh from 10 mm to 5 mm changed the stiffness by less than 0.000001%.",
+    "Free-free modes are 31.67 and 67.92 Hz, against 31.51 and 67.66 Hz from the ANSYS solve.",
+    "The first mounted mode is 52.0 Hz bare and 46.6 Hz with a 20 kg engine and a 65 kg driver.",
+    "The table uses assumed load cases. Buckling multipliers are linear eigenvalues, not collapse loads or safety factors."
+   ],
+   "table": {
+    "header": [
+     "Assumed load case",
+     "Peak normal stress (MPa)",
+     "Peak displacement (mm)",
+     "First buckling multiplier"
+    ],
+    "rows": [
+     [
+      "Bump, 3 g vertical",
+      "18.7",
+      "0.34",
+      "199"
+     ],
+     [
+      "Braking, 1.5 g with 1 g vertical",
+      "7.2",
+      "0.12",
+      "523"
+     ],
+     [
+      "Cornering, 1.5 g with 1 g vertical",
+      "9.2",
+      "0.21",
+      "397"
+     ],
+     [
+      "Front, 1 kN",
+      "36.9",
+      "0.89",
+      "–"
+     ]
+    ]
+   }
   },
   {
    "id": "tower",
