@@ -44,3 +44,41 @@ footer{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0;font-size
 table.edu{width:auto;font-size:16px;border-collapse:collapse}table.edu th,table.edu td{border:none;background:none;padding:6px 36px 6px 0;text-align:left}
 table.edu th{font-weight:600;color:var(--mut);font-size:14px;padding-bottom:8px}table.edu td.sc{font-weight:600;color:var(--ink)}table.edu td.sc.main{font-size:19px;color:var(--acc);font-weight:700}
 @media(max-width:760px){table.edu{display:block;overflow-x:auto}}
+
+/* Keep original light colours and layout; add a matching dark palette. */
+html[data-theme="dark"]{color-scheme:dark;--bg:#111a29;--surface:#172337;--tint:#1b2a40;--ink:#edf2fa;--mut:#b7c5d9;--rule:#34475f;--acc:#a7ceff;--acc-soft:#263e5c}
+@media(prefers-color-scheme:dark){
+ html:not([data-theme]){color-scheme:dark;--bg:#111a29;--surface:#172337;--tint:#1b2a40;--ink:#edf2fa;--mut:#b7c5d9;--rule:#34475f;--acc:#a7ceff;--acc-soft:#263e5c}
+}
+/* Figures intentionally retain their white backgrounds for engineering readability. */
+.bar .wrap{gap:14px}
+.bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 18px}
+.bar nav a{margin-left:0}
+.theme-toggle{font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;background:var(--surface);color:var(--acc);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;cursor:pointer}
+.theme-toggle:hover{background:var(--acc-soft)}
+.theme-toggle[hidden]{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-100px;z-index:30;background:var(--surface);padding:10px 14px}
+.skip:focus{top:8px}
+.table-results{margin-top:18px}
+.leadership-detail{color:var(--mut);font-size:15px}
+.leadership-date{white-space:nowrap;color:var(--mut)}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.hero .links a{margin:0}
+@media(max-width:850px){
+ .bar .wrap{height:auto;min-height:56px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px 12px}
+ .bar nav{order:3;width:100%;margin:0;gap:6px 16px}
+ .bar nav a{font-size:14px}
+ .theme-toggle{margin-left:auto}
+ html{scroll-padding-top:112px}
+}
+@media(max-width:420px){
+ .wrap{padding-left:18px;padding-right:18px}
+ .hero .wrap{padding-top:48px;padding-bottom:44px}
+ .brand{font-size:15px}
+ .theme-toggle{padding:7px 8px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .plist .p{grid-template-columns:32px minmax(0,1fr)}
+ #contact a{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
